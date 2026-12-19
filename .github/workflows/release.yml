@@ -1,0 +1,46 @@
+# Publica una versión nueva de MaSSive Upload cuando se sube una etiqueta vX.Y.Z (npm run release la crea).
+# Compila el instalador en Windows y lo sube a GitHub Releases. Las apps instaladas lo descargan solas al abrirse.
+name: Publicar versión
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      TZ: Europe/Madrid # las pruebas de fechas usan la hora de España
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Comprobar que la etiqueta coincide con package.json
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        run: |
+          v=$(node -p "require('./package.json').version")
+          [ "v$v" = "${GITHUB_REF_NAME}" ] || { echo "La etiqueta ${GITHUB_REF_NAME} no coincide con la versión $v de package.json"; exit 1; }
+
+      - run: npm ci
+
+      - name: Comprobar tipos y pruebas
+        run: |
+          npx tsc --noEmit -p .
+          npm test
+
+      - name: Compilar
+        run: npx vite build
+
+      - name: Crear el instalador y publicarlo
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npx electron-builder --win --publish always

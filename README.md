@@ -84,8 +84,8 @@ Los datos se guardan en `%APPDATA%\massive-upload\massive-upload-data.json`.
     - Antes de instalar hace una copia de seguridad de tus datos.
     - Se puede desactivar en Ajustes → Actualizaciones.
   - **Publicar una versión:**
-    - Sube `version` en package.json.
-    - En PowerShell, `$env:GH_TOKEN="…"`.
-    - Ejecuta `npm run release`.
-    - El repositorio está en `build.publish` (público, solo con los instaladores; el código puede seguir privado).
+    - Sube `version` en package.json, haz commit y ejecuta `npm run release`.
+    - Crea la etiqueta `v<versión>` y la sube.
+    - GitHub Actions (`.github/workflows/release.yml`) compila el instalador en Windows y lo publica en las Releases de `jarasw/MaSSiveUpload`.
+    - No hace falta ninguna clave en el equipo.
   - Prueba sin GitHub: `MSU_UPDATE_URL=<servidor con latest.yml>`.

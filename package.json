@@ -53,7 +53,7 @@
       {
         "provider": "github",
         "owner": "jarasw",
-        "repo": "massive-upload-releases",
+        "repo": "MaSSiveUpload",
         "releaseType": "release"
       }
     ]

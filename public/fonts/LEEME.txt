@@ -1,0 +1,4 @@
+Fuentes incluidas para las portadas generadas. Todas con licencia SIL Open Font License 1.1 (ver OFL.txt):
+- Lexend.ttf: The Lexend Project Authors (github.com/googlefonts/lexend)
+- Archivo.ttf: The Archivo Project Authors (github.com/Omnibus-Type/Archivo)
+- NotoSansCondensed-Black.ttf: The Noto Project Authors (github.com/notofonts/latin-greek-cyrillic)

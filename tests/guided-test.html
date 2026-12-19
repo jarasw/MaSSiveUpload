@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>Prueba subida guiada</title>
+<body style="font-family:sans-serif;padding:30px">
+<h1>Red de prueba</h1>
+<!-- Caso 1: campo de archivo ya presente (como X, TikTok o YouTube) -->
+<input id="direct" type="file" accept="image/*,video/*" multiple style="display:none">
+<p id="out1">sin archivos</p>
+<!-- Caso 2: el campo se crea al pulsar un botón (como Instagram o LinkedIn) -->
+<button id="btn">Seleccionar del ordenador</button>
+<p id="out2">sin archivos</p>
+<script>
+document.getElementById('direct').addEventListener('change', (e) => {
+  document.getElementById('out1').textContent = [...e.target.files].map((f) => f.name + ':' + f.size).join(',');
+});
+document.getElementById('btn').addEventListener('click', () => {
+  const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*';
+  i.onchange = () => { document.getElementById('out2').textContent = [...i.files].map((f) => f.name).join(','); };
+  i.click();
+});
+</script>

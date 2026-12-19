@@ -1,0 +1,31 @@
+# Paquetes instalados y compilaciones
+node_modules/
+dist/
+release/
+*.tsbuildinfo
+.vite/
+
+# Registros
+*.log
+npm-debug.log*
+
+# Claves, contraseñas y certificados (nunca al repositorio)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.cer
+*.crt
+
+# Ajustes locales de Claude Code
+.claude/settings.local.json
+
+# Archivos del sistema y del editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

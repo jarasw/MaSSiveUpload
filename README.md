@@ -1,18 +1,42 @@
 # MaSSive Upload
 
-App de escritorio para Windows para preparar y publicar a la vez en **Instagram, TikTok, X, YouTube y LinkedIn**:
-vista previa que replica cada red, guía de formatos y medidas, calendario y asistente Claude con búsqueda web.
+**Publica en nueve redes desde un solo sitio.** App gratuita para Windows para quien lleva varias marcas en
+Instagram, TikTok, X, YouTube, LinkedIn, Bluesky, Threads, Facebook y Pinterest.
+
+[**Descargar para Windows**](https://github.com/jarasw/MaSSiveUpload/releases/latest/download/MaSSive-Upload-Setup.exe)
+· [Página web](https://jarasw.github.io/MaSSiveUpload/) · [Todas las versiones](https://github.com/jarasw/MaSSiveUpload/releases)
+
+![El editor de MaSSive Upload con la vista previa de Instagram](docs/img/editor-1600.jpg)
+
+- **Varias marcas sin mezclar cuentas:** cada proyecto tiene sus propias sesiones de cada red.
+- **Un texto, adaptado a cada red,** con vista previa fiel e indicador SEO del 0 al 100 por red.
+- **Calendario, listas automáticas y objetivos** con previsión.
+- **Resultados, competencia y menciones** (noticias, YouTube, Bluesky, X, Mastodon) sin APIs de pago.
+- **Bandeja de entrada** con mensajes y comentarios de las nueve redes.
+- **Tu IA con tu plan:** Claude, ChatGPT, Gemini o un modelo local.
+- **Agencias:** propuestas en PDF, aprobación del cliente y notas internas.
+- **Se actualiza sola** desde las versiones publicadas aquí.
+
+Tus datos se quedan en tu ordenador. Las contraseñas las escribes en la web oficial de cada red: la app nunca las ve.
+
+> **Aviso de Windows al instalar:** la app aún no tiene firma digital, así que SmartScreen puede decir que «protegió su PC».
+> Pulsa *Más información* → *Ejecutar de todas formas*. Cada instalador se compila en GitHub Actions a partir de este código.
+
+¿Algo no funciona o tienes una idea? [Abre una incidencia](https://github.com/jarasw/MaSSiveUpload/issues/new/choose).
+
+---
 
 Todo es gratuito: no usa servicios de pago ni la API de pago de Claude. El asistente usa **Claude Code** instalado
 en el equipo con la sesión de tu plan (la app borra cualquier `ANTHROPIC_API_KEY` del entorno antes de llamarlo).
 
-## Uso
+## Desarrollo
 
 ```powershell
 npm install
 npm run dev      # app de escritorio en modo desarrollo
 npm run dist     # instalador .exe en la carpeta release/
 npm test         # pruebas de los publicadores contra API simuladas
+npx vite docs --config scripts/site-preview.mjs   # ver la página web (docs/) en local
 npm run selftest # arranca la app y comprueba interfaz, Claude, cuentas y PDF
 ```
 

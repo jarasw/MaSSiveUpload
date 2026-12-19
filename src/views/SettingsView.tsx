@@ -116,7 +116,7 @@ export function SettingsView() {
       <section className="card advanced">
         <h2 className="card-title">Publicación 100 % automática por API (opcional)</h2>
         <p className="muted small">
-          Solo si quieres que YouTube y LinkedIn se publiquen solos sin abrir nada. Requiere crear una app de desarrollador
+          Todas las redes se pueden publicar con la sesión del proyecto. Además, YouTube y LinkedIn tienen API gratuita para publicarse solos sin abrir nada: requiere crear una app de desarrollador
           gratuita en cada red. Las claves se guardan cifradas en este equipo (Windows DPAPI) y solo se envían a la propia red.
           La cuenta conectada es de cada proyecto: aquí conectas la del proyecto activo.
         </p>

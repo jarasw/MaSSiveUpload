@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { CheckCircle2, ChevronDown, Copy, ExternalLink, Loader2, LogOut, PlugZap, ShieldCheck } from 'lucide-react';
+import { CheckCircle2, ChevronDown, Copy, ExternalLink, Loader2, LogIn, LogOut, PlugZap, ShieldCheck } from 'lucide-react';
 import { api, type AccountStatus } from '../lib/api';
 import { AUTO_PLATFORMS, refreshAccounts, setAccount, useAccounts } from '../lib/publisher';
 import { PLATFORMS, PLATFORM_ORDER, type PlatformId } from '../data/platforms';
@@ -128,7 +128,7 @@ function AccountCard({ a }: { a: AccountStatus }) {
 }
 
 export function AccountsPanel() {
-  const { project } = useApp();
+  const { project, setView } = useApp();
   const list = useAccounts(project.id);
   useEffect(() => { refreshAccounts(project.id); }, [project.id]);
   const others = PLATFORM_ORDER.filter((p) => !AUTO_PLATFORMS.includes(p));
@@ -138,10 +138,18 @@ export function AccountsPanel() {
       {!api.isDesktop && <p className="hint">Las cuentas solo se pueden conectar en la app de escritorio.</p>}
       <div className="accounts-list">
         {list.map((a) => <AccountCard key={a.id} a={a} />)}
-      </div>
-      <div className="accounts">
+        {/* El resto de redes no tiene API gratuita para publicar: se publican con la sesión del proyecto (subida asistida). */}
         {others.map((pid: PlatformId) => (
-          <div key={pid} className="account"><PlatformIcon id={pid} size={22} /> {PLATFORMS[pid].name}<span className="muted small push">Próximamente · modo asistido</span></div>
+          <div key={pid} className="account-card">
+            <div className="account-head">
+              <PlatformIcon id={pid} size={28} />
+              <div className="grow">
+                <strong>{PLATFORMS[pid].name}</strong>
+                <div className="small muted">Sin API gratuita: se publica con la sesión de {project.name} (subida asistida)</div>
+              </div>
+              <button className="btn sm" onClick={() => setView('networks')}><LogIn size={14} /> Sesiones</button>
+            </div>
+          </div>
         ))}
       </div>
     </>

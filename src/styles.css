@@ -750,7 +750,6 @@ details.advanced[open] > summary { margin-bottom: 10px; }
 .h2-tip p { margin: 0; line-height: 1.45; }
 
 /* Composer: redes extra */
-.chip.extra:not(.on) { opacity: 0.85; border-style: dashed; }
 
 /* ===== Resultados (estadísticas) ===== */
 :root {

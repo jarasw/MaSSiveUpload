@@ -55,5 +55,12 @@ jobs:
       - name: Crear el instalador y subirlo
         run: npx electron-builder --win --publish always
 
+      # Copia con nombre fijo: así el enlace .../releases/latest/download/MaSSive-Upload-Setup.exe de la web
+      # y del README siempre descarga la última versión (las apps instaladas se actualizan con latest.yml).
+      - name: Subir el instalador con nombre fijo
+        run: |
+          cp "release/MaSSive-Upload-Setup-${GITHUB_REF_NAME#v}.exe" release/MaSSive-Upload-Setup.exe
+          gh release upload "$GITHUB_REF_NAME" release/MaSSive-Upload-Setup.exe --clobber
+
       - name: Publicar la versión
         run: gh release edit "$GITHUB_REF_NAME" --draft=false --latest

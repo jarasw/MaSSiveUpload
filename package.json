@@ -1,7 +1,7 @@
 {
   "name": "massive-upload",
   "productName": "MaSSive Upload",
-  "version": "0.1.0-beta.5",
+  "version": "0.1.0-beta.6",
   "author": "MaSSive Upload",
   "description": "Publica en todas tus redes a la vez, con vista previa, calendario y asistente Claude.",
   "main": "electron/main.cjs",
@@ -65,6 +65,8 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource/atkinson-hyperlegible": "^5.3.1",
     "@lobehub/icons-static-svg": "^1.107.0",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",

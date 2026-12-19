@@ -1,0 +1,27 @@
+# Comprueba tipos y pruebas en cada cambio de main y en cada pull request (no publica nada).
+name: Pruebas
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['docs/**', '**.md']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    env:
+      TZ: Europe/Madrid # las pruebas de fechas usan la hora de España
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit -p .
+      - run: npm test
+      - run: npx vite build

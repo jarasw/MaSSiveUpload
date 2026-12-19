@@ -1,0 +1,38 @@
+name: Algo no funciona
+description: Cuéntanos qué ha fallado para poder arreglarlo.
+labels: [error]
+body:
+  - type: textarea
+    id: que
+    attributes:
+      label: Qué ha pasado
+      description: Qué hacías, qué esperabas que pasara y qué pasó. Si hay un mensaje de error, cópialo tal cual.
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Cómo repetirlo
+      placeholder: |
+        1. Abro Crear publicación
+        2. Elijo Instagram y TikTok
+        3. Pulso Publicar…
+  - type: input
+    id: version
+    attributes:
+      label: Versión de la app
+      description: Está en Ajustes → Actualizaciones.
+      placeholder: 0.1.0-beta.6
+    validations:
+      required: true
+  - type: dropdown
+    id: red
+    attributes:
+      label: Red afectada
+      multiple: true
+      options: [Ninguna en concreto, Instagram, TikTok, X, YouTube, LinkedIn, Bluesky, Threads, Facebook, Pinterest]
+  - type: textarea
+    id: capturas
+    attributes:
+      label: Capturas
+      description: Si puedes, arrastra aquí una captura. Tapa antes cualquier dato personal.

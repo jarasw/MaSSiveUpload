@@ -14,7 +14,7 @@ import { PlatformIcon } from '../components/PlatformIcon';
 
 /** Bandeja de entrada (como la de Metricool/Hootsuite, pero sin APIs): abre mensajes y comentarios de cada red con la cuenta del proyecto. */
 export function InboxView() {
-  const { project, saveProject, setView, settings } = useApp();
+  const { project, saveProject, setView } = useApp();
   const [sessions, setSessions] = useState<Record<string, boolean> | null>(null);
   const [error, setError] = useState('');
   const desktop = !!api.guided.page;
@@ -22,11 +22,9 @@ export function InboxView() {
   const refresh = () => api.guided.sessions(project.id).then((r) => setSessions(r.ok ? r.value : {}));
   useEffect(() => { setSessions(null); refresh(); }, [project.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const nets = useMemo(() => {
-    const used = new Set([...settings.defaultPlatforms, ...Object.entries(sessions ?? {}).filter(([, v]) => v).map(([k]) => k)]);
-    return PLATFORM_ORDER.filter((p) => used.has(p) || sessions?.[p]).sort((a, b) => Number(!!sessions?.[b]) - Number(!!sessions?.[a]));
-  }, [settings.defaultPlatforms, sessions]);
-  const others = PLATFORM_ORDER.filter((p) => !nets.includes(p));
+  // Todas las redes por igual: primero las que tienen sesión, luego el resto en el orden de siempre.
+  const nets = useMemo(() => [...PLATFORM_ORDER].sort((x, y) => Number(!!sessions?.[y]) - Number(!!sessions?.[x])), [sessions]);
+  const active = nets.filter((p) => sessions?.[p]).length;
 
   const open = async (pid: PlatformId, url: string, label: string) => {
     setError('');
@@ -52,6 +50,7 @@ export function InboxView() {
         <div>
           <h1 className="row gap"><Inbox size={20} /> Bandeja de entrada</h1>
           <p className="muted small">Mensajes, comentarios y avisos de cada red, con las cuentas de <b>{project.name}</b>. Se abren en su propia ventana; tú respondes allí.</p>
+          {sessions != null && <p className="muted small">{active ? `${active} de ${nets.length} redes con sesión iniciada.` : 'Aún no has iniciado sesión en ninguna red de este proyecto.'}</p>}
         </div>
       </header>
       {error && <p className="hint error">{error}</p>}
@@ -72,16 +71,7 @@ export function InboxView() {
             </div>
           </section>
         ))}
-        {!nets.length && sessions != null && (
-          <section className="card">
-            <p className="muted small">Este proyecto aún no tiene redes con sesión. Inicia sesión en Proyecto → Redes y cuentas.</p>
-            <button className="btn sm" onClick={() => setView('networks')}>Ir a Redes y cuentas</button>
-          </section>
-        )}
       </div>
-      {others.length > 0 && nets.length > 0 && (
-        <p className="muted small">Otras redes: {others.map((p, i) => <span key={p}>{i > 0 && ', '}<button className="link-btn" onClick={() => login(p)}>{PLATFORMS[p].name}</button></span>)}</p>
-      )}
 
       <div className="res-grid top">
         <ReplyHelper />

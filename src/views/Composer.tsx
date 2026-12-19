@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { Pencil, Crop, FolderHeart, AlertTriangle, CalendarClock, CircleAlert, Lightbulb, Loader2, Plus, Save, Send, Sparkles, Wand2 } from 'lucide-react';
-import { EXTRA_PLATFORMS, MAIN_PLATFORMS, PLATFORMS, PLATFORM_ORDER, type PlatformId } from '../data/platforms';
+import { PLATFORMS, PLATFORM_ORDER, type PlatformId } from '../data/platforms';
 import { useApp } from '../lib/state';
 import { validate, issueSummary, resolvePostType, platformText, platformTitle, platformMedia, textLength, extractHashtags, autoPostType, usesCover, COVER_LABEL } from '../lib/validate';
 import { ALT_NETS } from '../lib/guided';
@@ -69,8 +69,6 @@ export function Composer() {
   const writer = useClaudeTask();
   const [studio, setStudio] = useState<null | 'image' | 'slides' | 'thumb'>(null);
   const [writeMsg, setWriteMsg] = useState('');
-  const [moreNets, setMoreNets] = useState(false);
-  const showExtra = moreNets || current.platforms.some((p) => EXTRA_PLATFORMS.includes(p));
   const [slots, setSlots] = useState<number[]>([]);
   const accounts = useAccounts(current.projectId ?? project.id);
   const autoNets = current.platforms.filter((pid) => isConnected(accounts, pid));
@@ -177,16 +175,14 @@ export function Composer() {
         <section className="card">
           <div className="card-head">
             <h2 className="card-title">Redes</h2>
-            {!current.platforms.some((p) => EXTRA_PLATFORMS.includes(p)) && (
-              <button className="link-btn" onClick={() => setMoreNets((v) => !v)}>{showExtra ? 'Menos redes' : `+ Más redes (${EXTRA_PLATFORMS.map((p) => PLATFORMS[p].name).join(', ')})`}</button>
-            )}
+            <span className="muted small">{current.platforms.length} de {PLATFORM_ORDER.length}</span>
           </div>
           <div className="chips">
-            {(showExtra ? PLATFORM_ORDER : MAIN_PLATFORMS).map((pid) => {
+            {PLATFORM_ORDER.map((pid) => {
               const on = current.platforms.includes(pid);
               const sum = on ? issueSummary(results[pid]) : null;
               return (
-                <button key={pid} className={'chip' + (on ? ' on' : '') + (EXTRA_PLATFORMS.includes(pid) ? ' extra' : '')} onClick={() => togglePlatform(pid)} style={{ ['--pc' as string]: PLATFORMS[pid].color }}>
+                <button key={pid} className={'chip' + (on ? ' on' : '')} onClick={() => togglePlatform(pid)} style={{ ['--pc' as string]: PLATFORMS[pid].color }}>
                   <PlatformIcon id={pid} size={18} />
                   {PLATFORMS[pid].name}
                   {sum && (sum.errors ? <CircleAlert size={14} className="error" /> : sum.warns ? <AlertTriangle size={14} className="warn" /> : null)}

@@ -1,0 +1,16 @@
+name: Tengo una idea
+description: Propón una función o una mejora.
+labels: [idea]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qué te gustaría poder hacer
+      description: Explica la situación de tu día a día que te haría más fácil.
+    validations:
+      required: true
+  - type: textarea
+    id: solucion
+    attributes:
+      label: Cómo lo imaginas
+      description: Opcional. Cualquier idea de cómo podría funcionar.

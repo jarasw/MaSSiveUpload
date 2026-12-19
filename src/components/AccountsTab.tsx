@@ -3,18 +3,23 @@ import { Loader2, RefreshCw, Trash2 } from 'lucide-react';
 import { api } from '../lib/api';
 import { useApp } from '../lib/state';
 import { pathUrl, timeAgo } from '../lib/feed';
-import { PLATFORMS, type PlatformId } from '../data/platforms';
+import { PLATFORMS, PLATFORM_ORDER, type PlatformId } from '../data/platforms';
 import { PlatformIcon } from './PlatformIcon';
 import { GuidedSessions } from './GuidedSessions';
 import type { AccountSnapshot } from '../lib/types';
 import { withFollowerPoint } from '../lib/metrics';
 
-const READABLE: PlatformId[] = ['instagram', 'tiktok', 'youtube', 'x'];
-const HINT: Partial<Record<PlatformId, string>> = {
-  instagram: 'Se lee con la sesión de Instagram de este proyecto.',
-  tiktok: 'Se lee con la sesión de TikTok de este proyecto.',
-  youtube: 'Se lee la página pública de tu canal.',
-  x: 'Se leen las fotos y vídeos de tu perfil con la sesión de X de este proyecto.',
+// Todas las redes: YouTube, Bluesky y Pinterest se leen de su página o API pública; el resto, con la sesión del proyecto.
+const HINT: Record<PlatformId, string> = {
+  instagram: 'Con la sesión de Instagram de este proyecto.',
+  tiktok: 'Con la sesión de TikTok de este proyecto.',
+  x: 'Fotos y vídeos de tu perfil, con la sesión de X de este proyecto.',
+  youtube: 'De la página pública de tu canal.',
+  linkedin: 'Con la sesión de LinkedIn. Escribe tu usuario o pega la URL de tu perfil o página de empresa.',
+  bluesky: 'De la API pública de Bluesky (no hace falta sesión).',
+  threads: 'Con la sesión de Threads de este proyecto.',
+  facebook: 'Fotos de tu página o perfil, con la sesión de Facebook de este proyecto.',
+  pinterest: 'Del RSS público de tu perfil (no hace falta sesión).',
 };
 
 /** Proyecto → Cuentas: el estado real de tus cuentas y los competidores, para que las vistas previas sean fieles. */
@@ -29,7 +34,7 @@ export function AccountsTab() {
           MaSSive Upload descarga las miniaturas de tus últimas publicaciones para que la vista previa del perfil muestre tu cuenta tal y como está.
           Lo que publiques desde la app se añade solo encima. Solo lectura: no se publica ni se cambia nada.
         </p>
-        <div className="acc-list">{READABLE.map((pid) => <AccountRow key={`${project.id}:${pid}`} pid={pid} acc={project.accounts?.[pid]} />)}</div>
+        <div className="acc-list">{PLATFORM_ORDER.map((pid) => <AccountRow key={`${project.id}:${pid}`} pid={pid} acc={project.accounts?.[pid]} />)}</div>
       </section>
       <p className="muted small center">Las cuentas de la competencia están en Análisis → Competencia.</p>
     </div>
@@ -57,7 +62,8 @@ function AccountRow({ pid, acc }: { pid: PlatformId; acc?: AccountSnapshot }) {
       <div className="acc-head">
         <PlatformIcon id={pid} size={22} />
         <b className="acc-name">{PLATFORMS[pid].name}</b>
-        <input className="acc-handle" value={handle} onChange={(e) => setHandle(e.target.value)} placeholder={pid === 'youtube' ? '@tucanal' : '@usuario'}
+        <input className="acc-handle" value={handle} onChange={(e) => setHandle(e.target.value)} placeholder={pid === 'youtube' ? '@tucanal' : pid === 'linkedin' ? 'usuario o URL del perfil' : pid === 'bluesky' ? '@usuario.bsky.social' : '@usuario'}
+          aria-label={`Tu usuario en ${PLATFORMS[pid].name}`}
           onKeyDown={(e) => e.key === 'Enter' && handle.trim() && read()} />
         <button className="btn sm primary" onClick={read} disabled={busy || !handle.trim()}>
           {busy ? <Loader2 size={14} className="spin" /> : <RefreshCw size={14} />} {acc ? 'Actualizar' : 'Leer mi cuenta'}

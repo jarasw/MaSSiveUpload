@@ -96,7 +96,22 @@ const READERS = {
   instagram: (handle) => `https://www.instagram.com/${handle}/`,
   tiktok: (handle) => `https://www.tiktok.com/@${handle}`,
   x: (handle) => `https://x.com/${handle}/media`,
+  threads: (handle) => `https://www.threads.com/@${handle}`,
+  facebook: (handle) => `https://www.facebook.com/${handle}/photos`,
+  linkedin: (handle) => (handle.startsWith('company/') ? `https://www.linkedin.com/${handle}/posts/` : `https://www.linkedin.com/in/${handle.replace(/^in\//, '')}/recent-activity/images/`),
 };
+const NAMES = { instagram: 'Instagram', tiktok: 'TikTok', x: 'X', threads: 'Threads', facebook: 'Facebook', linkedin: 'LinkedIn', bluesky: 'Bluesky', pinterest: 'Pinterest' };
+
+/** Deja solo el usuario: acepta @usuario, usuario o la URL del perfil (en LinkedIn, in/usuario o company/empresa). */
+function cleanUser(platform, input) {
+  let s = String(input || '').trim();
+  if (platform === 'linkedin') {
+    const m = /linkedin\.com\/(in|company)\/([^/?#]+)/i.exec(s) || /^(in|company)\/([^/?#]+)/i.exec(s);
+    return m ? (m[1].toLowerCase() === 'company' ? 'company/' : '') + m[2] : s.replace(/^@/, '').replace(/[/?#].*$/, '');
+  }
+  s = s.replace(/^https?:\/\/[^/]+\//, '').replace(/^@/, '').replace(/[/?#].*$/, '');
+  return s.replace(/^@/, '');
+}
 
 const EXTRACT = `(() => {
   const host = location.hostname;
@@ -132,6 +147,23 @@ const EXTRACT = `(() => {
       if (!img?.src) continue;
       out.items.push({ src: img.currentSrc || img.src, alt: img.alt || '', url: it.querySelector('a')?.href || '', views: it.querySelector('[data-e2e="video-views"]')?.textContent || '', kind: 'video' });
     }
+  } else if (!host.includes('x.com') && !host.includes('twitter')) {
+    // Threads, Facebook y LinkedIn: datos del perfil por sus etiquetas y las imágenes grandes de las publicaciones.
+    out.login = !!document.querySelector('input[type="password"]') || /\\/login|\\/checkpoint|\\/authwall|\\/uas\\//.test(location.pathname);
+    out.name = (meta('og:title') || document.title).split(/[|(•·]/)[0].trim();
+    out.bio = meta('og:description') || meta('description');
+    out.avatar = meta('og:image');
+    const m = /([\\d.,]+\\s*(?:mil|M|K)?)\\s*(?:seguidores|followers)/i.exec(document.body.innerText || '');
+    if (m) out.stats = { followers: m[1] };
+    const post = host.includes('threads') ? /\\/post\\// : host.includes('facebook') ? /\\/photo|\\/posts\\/|fbid=/ : /\\/feed\\/update\\/|\\/posts\\/|activity/;
+    for (const img of document.images) {
+      const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+      if (w < 150 || h < 150 || !/^https:/.test(img.currentSrc || img.src)) continue;
+      if (/profile|perfil|avatar/i.test(img.alt || '') || /profile-displayphoto|profile-framedphoto/.test(img.src)) continue;
+      const a = img.closest('a');
+      const url = a && post.test(a.href) ? a.href : (a?.href || '');
+      out.items.push({ src: img.currentSrc || img.src, alt: img.alt || '', url: url || img.src, kind: 'image' });
+    }
   } else {
     out.login = location.pathname.includes('/login') || location.pathname.includes('/i/flow');
     for (const a of document.querySelectorAll('a[href*="/photo/"], a[href*="/video/"]')) {
@@ -147,12 +179,57 @@ const EXTRACT = `(() => {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-/** Lee tu perfil de Instagram, TikTok o X con la sesión guardada del proyecto. */
+/** Bluesky: perfil y últimas publicaciones con imagen por su API pública (no hace falta sesión ni claves). */
+async function bluesky(handle, max = 18) {
+  const h = handle.includes('.') ? handle : `${handle}.bsky.social`;
+  const api = (m, q) => fetch(`https://public.api.bsky.app/xrpc/${m}?${new URLSearchParams(q)}`, { headers: { 'User-Agent': UA } })
+    .then((r) => (r.ok ? r.json() : r.status === 400 ? null : Promise.reject(new Error(`Bluesky respondió ${r.status}`))));
+  const p = await api('app.bsky.actor.getProfile', { actor: h });
+  if (!p) throw new Error(`No existe la cuenta @${h} en Bluesky.`);
+  const feed = await api('app.bsky.feed.getAuthorFeed', { actor: p.did, filter: 'posts_with_media', limit: '40' });
+  const kind = `bluesky-${p.handle}`;
+  const items = [];
+  for (const { post } of feed?.feed ?? []) {
+    if (post.author?.did !== p.did) continue;
+    const e = post.embed?.media ?? post.embed;
+    const thumb = e?.images?.[0]?.thumb || e?.thumbnail;
+    if (!thumb) continue;
+    const image = await download(thumb, kind);
+    if (image) items.push({ id: post.uri, title: String(post.record?.text || '').slice(0, 200), url: `https://bsky.app/profile/${p.handle}/post/${post.uri.split('/').pop()}`, kind: e.thumbnail ? 'video' : 'image', views: '', image });
+    if (items.length >= max) break;
+  }
+  const n = (x) => (x == null ? '' : String(x));
+  return { platform: 'bluesky', handle: p.handle, name: p.displayName || p.handle, bio: p.description || '', stats: { followers: n(p.followersCount), following: n(p.followsCount), posts: n(p.postsCount) }, avatar: await download(p.avatar, kind), items, fetchedAt: Date.now() };
+}
+
+/** Pinterest: el RSS público del perfil (últimos pines con su imagen). */
+async function pinterest(handle, max = 18) {
+  const r = await fetch(`https://www.pinterest.com/${encodeURIComponent(handle)}/feed.rss`, { headers: HEADERS });
+  if (r.status === 404) throw new Error(`No he encontrado @${handle} en Pinterest. ¿Es correcto el usuario?`);
+  if (!r.ok) throw new Error(`Pinterest respondió ${r.status}`);
+  const xml = await r.text();
+  const tag = (src, t) => decode((new RegExp(`<${t}>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</${t}>`).exec(src) || [])[1] || '').trim();
+  const kind = `pinterest-${handle}`;
+  const items = [];
+  for (const [, it] of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+    const src = (/<img[^>]+src="([^"]+)"/.exec(decode(tag(it, 'description'))) || [])[1];
+    const image = await download(src, kind);
+    if (image) items.push({ id: tag(it, 'guid') || tag(it, 'link'), title: tag(it, 'title').slice(0, 200), url: tag(it, 'link'), kind: 'image', views: '', image });
+    if (items.length >= max) break;
+  }
+  if (!items.length) throw new Error(`No he encontrado pines públicos en @${handle}.`);
+  const head = xml.split('<item>')[0];
+  return { platform: 'pinterest', handle, name: tag(head, 'title').replace(/^Pinterest\s*[-–]\s*/i, ''), bio: tag(head, 'description'), stats: {}, avatar: null, items, fetchedAt: Date.now() };
+}
+
+/** Lee tu perfil con la sesión guardada del proyecto (o la fuente pública de la red, si la tiene). */
 async function profile(projectId, platform, handle, max = 18) {
+  const h = cleanUser(platform, handle);
+  if (!h) throw new Error('Escribe tu @ en esta red');
+  if (platform === 'bluesky') return bluesky(h, max);
+  if (platform === 'pinterest') return pinterest(h, max);
   const urlFor = READERS[platform];
   if (!urlFor) throw new Error('Esta red no tiene cuadrícula de perfil');
-  const h = String(handle || '').trim().replace(/^@/, '').replace(/^https?:\/\/[^/]+\//, '').replace(/[/?#].*$/, '');
-  if (!h) throw new Error('Escribe tu @ en esta red');
   const part = scope.partition(projectId, platform);
   const ses = session.fromPartition(part);
   ses.setUserAgent(UA);
@@ -168,10 +245,10 @@ async function profile(projectId, platform, handle, max = 18) {
       if (i >= 2) await win.webContents.executeJavaScript('window.scrollBy(0, 1400)').catch(() => {});
     }
     if (!data || (!data.items.length && data.login)) {
-      throw new Error(`Inicia sesión en ${platform === 'x' ? 'X' : platform === 'tiktok' ? 'TikTok' : 'Instagram'} en este proyecto (Proyecto → Cuentas → Sesiones) y vuelve a intentarlo.`);
+      throw new Error(`Inicia sesión en ${NAMES[platform]} en este proyecto (Proyecto → Redes y cuentas → Sesiones) y vuelve a intentarlo.`);
     }
     if (!data.items.length) throw new Error(`No he encontrado publicaciones en @${h}. ¿Es correcto el usuario?`);
-    const kind = `${platform}-${h}`;
+    const kind = `${platform}-${h.replace(/[\\/]/g, '-')}`;
     const get = (u) => download(u, kind, (url, o) => ses.fetch(url, o));
     const items = [];
     for (const it of data.items.slice(0, max)) {
@@ -184,4 +261,4 @@ async function profile(projectId, platform, handle, max = 18) {
   }
 }
 
-module.exports = { youtubeChannel, profile };
+module.exports = { youtubeChannel, profile, cleanUser };

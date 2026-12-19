@@ -1,0 +1,7 @@
+# Avisa una vez al mes si hay versiones nuevas de las acciones de GitHub que usan los flujos.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

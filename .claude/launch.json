@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "web", "runtimeExecutable": "npx", "runtimeArgs": ["vite", "--port", "5183"], "port": 5183 }
+    { "name": "web", "runtimeExecutable": "npx", "runtimeArgs": ["vite", "--port", "5183"], "port": 5183 },
+    { "name": "site", "runtimeExecutable": "npx", "runtimeArgs": ["vite", "docs", "--port", "5190", "--configLoader", "runner", "--config", "scripts/site-preview.mjs"], "port": 5190 }
   ]
 }

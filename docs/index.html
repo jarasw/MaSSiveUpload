@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MaSSive Upload: publica en nueve redes desde un solo sitio</title>
+  <meta name="description" content="App gratuita para Windows para gestionar varias marcas en redes sociales: escribe una vez, adapta cada red, programa, mide resultados y escucha lo que se dice de ti.">
+  <meta name="theme-color" content="#5b3df5">
+  <link rel="icon" href="img/icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MaSSive Upload">
+  <meta property="og:description" content="Publica en Instagram, TikTok, X, YouTube, LinkedIn, Bluesky, Threads, Facebook y Pinterest desde una sola app gratuita para Windows.">
+  <meta property="og:image" content="https://jarasw.github.io/MaSSiveUpload/img/og.jpg">
+  <meta property="og:url" content="https://jarasw.github.io/MaSSiveUpload/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="./" aria-label="MaSSive Upload, inicio">
+        <img src="img/icon.png" alt="" width="32" height="32">
+        <span>MaSSive Upload</span>
+      </a>
+      <nav aria-label="Secciones">
+        <ul>
+          <li><a href="#capturas">Capturas</a></li>
+          <li><a href="#funciones">Funciones</a></li>
+          <li><a href="#preguntas">Preguntas</a></li>
+          <li><a href="https://github.com/jarasw/MaSSiveUpload">Código</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-small" href="#descargar">Descargar</a>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" aria-labelledby="titulo">
+      <div class="wrap hero-in">
+        <div class="hero-copy">
+          <h1 id="titulo">Publica en nueve redes desde un solo sitio</h1>
+          <p class="lead">MaSSive Upload es una app gratuita para Windows pensada para quien lleva varias marcas. Escribe una vez, adapta el texto a cada red, programa la semana y mira qué funciona. Cada proyecto con sus propias cuentas, sin mezclarse.</p>
+          <div class="cta">
+            <a class="btn btn-big" data-download href="https://github.com/jarasw/MaSSiveUpload/releases/latest/download/MaSSive-Upload-Setup.exe">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Descargar para Windows
+            </a>
+            <p class="cta-note">Gratis, para Windows 10 y 11 de 64 bits. <span data-version>Última versión</span><span data-size></span></p>
+          </div>
+        </div>
+        <figure class="hero-shot">
+          <div class="window">
+            <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <img src="img/editor-1600.jpg" srcset="img/editor-960.jpg 960w, img/editor-1600.jpg 1600w" sizes="(min-width: 980px) 640px, 94vw" width="1600" height="1000"
+              alt="El editor de MaSSive Upload: a la izquierda el texto y la imagen de la publicación, con las nueve redes para elegir; a la derecha, la vista previa tal y como se verá en Instagram.">
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="nets" aria-labelledby="redes-titulo">
+      <div class="wrap">
+        <h2 id="redes-titulo">Una publicación, nueve redes</h2>
+        <ul class="net-list">
+          <li><img src="img/redes/instagram.svg" alt="" width="52" height="52"><span>Instagram</span></li>
+          <li><img src="img/redes/tiktok.svg" alt="" width="52" height="52"><span>TikTok</span></li>
+          <li><img src="img/redes/x.svg" alt="" width="52" height="52"><span>X</span></li>
+          <li><img src="img/redes/youtube.svg" alt="" width="52" height="52"><span>YouTube</span></li>
+          <li><img src="img/redes/linkedin.svg" alt="" width="52" height="52"><span>LinkedIn</span></li>
+          <li><img src="img/redes/bluesky.svg" alt="" width="52" height="52"><span>Bluesky</span></li>
+          <li><img src="img/redes/threads.svg" alt="" width="52" height="52"><span>Threads</span></li>
+          <li><img src="img/redes/facebook.svg" alt="" width="52" height="52"><span>Facebook</span></li>
+          <li><img src="img/redes/pinterest.svg" alt="" width="52" height="52"><span>Pinterest</span></li>
+        </ul>
+        <p class="nets-note">Todas por igual: eliges en cuáles sale cada publicación, ves cómo queda en cada una y cambias lo que haga falta solo en esa red.</p>
+      </div>
+    </section>
+
+    <section class="gallery" id="capturas" aria-labelledby="capturas-titulo">
+      <div class="wrap">
+        <h2 id="capturas-titulo">Así es por dentro</h2>
+        <p class="section-lead">Capturas de la app con un proyecto de ejemplo, la cafetería ficticia Aurora Café.</p>
+        <div class="tabs" role="tablist" aria-label="Pantallas de la app">
+          <button role="tab" id="t-inicio" aria-controls="p-inicio" aria-selected="true">Inicio</button>
+          <button role="tab" id="t-editor" aria-controls="p-editor" aria-selected="false" tabindex="-1">Editor</button>
+          <button role="tab" id="t-calendario" aria-controls="p-calendario" aria-selected="false" tabindex="-1">Calendario</button>
+          <button role="tab" id="t-resultados" aria-controls="p-resultados" aria-selected="false" tabindex="-1">Resultados</button>
+          <button role="tab" id="t-menciones" aria-controls="p-menciones" aria-selected="false" tabindex="-1">Menciones</button>
+          <button role="tab" id="t-bandeja" aria-controls="p-bandeja" aria-selected="false" tabindex="-1">Bandeja de entrada</button>
+          <button role="tab" id="t-apariencia" aria-controls="p-apariencia" aria-selected="false" tabindex="-1">Apariencia</button>
+        </div>
+        <div class="panels">
+          <div role="tabpanel" id="p-inicio" aria-labelledby="t-inicio"><figure>
+            <img src="img/inicio-1600.jpg" srcset="img/inicio-960.jpg 960w, img/inicio-1600.jpg 1600w" sizes="(min-width: 1200px) 1100px, 94vw" width="1600" height="1000" alt="Pantalla de inicio: próxima publicación, objetivo semanal, los próximos siete días con miniaturas y los objetivos de seguidores con su previsión.">
+            <figcaption>Lo importante del día de un vistazo: qué sale mañana, cuánto llevas del objetivo semanal y qué fechas clave se acercan.</figcaption>
+          </figure></div>
+          <div role="tabpanel" id="p-editor" aria-labelledby="t-editor" hidden><figure>
+            <img src="img/editor-1600.jpg" srcset="img/editor-960.jpg 960w, img/editor-1600.jpg 1600w" sizes="(min-width: 1200px) 1100px, 94vw" width="1600" height="1000" loading="lazy" alt="Editor de publicaciones con las nueve redes, la imagen, el título, la palabra clave y el texto, junto a la vista previa de Instagram.">
+            <figcaption>Escribes una vez y ves al lado cómo queda en cada red. Los avisos te dicen qué falta o qué se pasa de largo antes de publicar.</figcaption>
+          </figure></div>
+          <div role="tabpanel" id="p-calendario" aria-labelledby="t-calendario" hidden><figure>
+            <img src="img/calendario-1600.jpg" srcset="img/calendario-960.jpg 960w, img/calendario-1600.jpg 1600w" sizes="(min-width: 1200px) 1100px, 94vw" width="1600" height="1000" loading="lazy" alt="Calendario de diciembre en tema claro, con las publicaciones de cada día, los logos de sus redes y las fechas clave como Navidad.">
+            <figcaption>Arrastra una publicación a otro día para moverla. Arriba ves cuántas llevas por red frente a tu objetivo de la semana.</figcaption>
+          </figure></div>
+          <div role="tabpanel" id="p-resultados" aria-labelledby="t-resultados" hidden><figure>
+            <img src="img/resultados-1600.jpg" srcset="img/resultados-960.jpg 960w, img/resultados-1600.jpg 1600w" sizes="(min-width: 1200px) 1100px, 94vw" width="1600" height="1000" loading="lazy" alt="Resultados de los últimos 30 días: visualizaciones, interacciones, tasa de interacción y seguidores ganados, con un gráfico por día y tablas por red y por pilar.">
+            <figcaption>Visualizaciones, interacción y seguidores de todas tus redes juntas, y qué red y qué tipo de contenido rinden mejor.</figcaption>
+          </figure></div>
+          <div role="tabpanel" id="p-menciones" aria-labelledby="t-menciones" hidden><figure>
+            <img src="img/menciones-1600.jpg" srcset="img/menciones-960.jpg 960w, img/menciones-1600.jpg 1600w" sizes="(min-width: 1200px) 1100px, 94vw" width="1600" height="1000" loading="lazy" alt="Escucha social: número de menciones, interacciones, sentimiento positivo, neutro y negativo, menciones por día, fuentes y quién habla con más impacto.">
+            <figcaption>Qué se dice de tu marca en noticias, YouTube, Bluesky, X y Mastodon, con el sentimiento de cada mención y quién tiene más alcance.</figcaption>
+          </figure></div>
+          <div role="tabpanel" id="p-bandeja" aria-labelledby="t-bandeja" hidden><figure>
+            <img src="img/bandeja-1600.jpg" srcset="img/bandeja-960.jpg 960w, img/bandeja-1600.jpg 1600w" sizes="(min-width: 1200px) 1100px, 94vw" width="1600" height="1000" loading="lazy" alt="Bandeja de entrada con las nueve redes, cada una con su botón para iniciar sesión o abrir mensajes y comentarios, y el asistente para responder.">
+            <figcaption>Mensajes, comentarios y avisos de las nueve redes, cada una con la cuenta del proyecto. La IA te propone respuestas con el tono de tu marca.</figcaption>
+          </figure></div>
+          <div role="tabpanel" id="p-apariencia" aria-labelledby="t-apariencia" hidden><figure>
+            <img src="img/apariencia-1600.jpg" srcset="img/apariencia-960.jpg 960w, img/apariencia-1600.jpg 1600w" sizes="(min-width: 1200px) 1100px, 94vw" width="1600" height="1000" loading="lazy" alt="Ajustes de apariencia y accesibilidad: tema, color de acento, tamaño de la interfaz, densidad, letra, animaciones y contraste, con una vista previa.">
+            <figcaption>Tema claro u oscuro, el color que quieras, tamaño hasta el 150 %, letra muy legible y más contraste. La app comprueba que todo se siga leyendo bien.</figcaption>
+          </figure></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="funciones" aria-labelledby="funciones-titulo">
+      <div class="wrap">
+        <h2 id="funciones-titulo">Lo que hace</h2>
+        <div class="feature-grid">
+          <article>
+            <h3>Varias marcas sin mezclar cuentas</h3>
+            <p>Cada proyecto guarda sus propias sesiones de cada red. Cambias de proyecto y entras con otras cuentas, sin cerrar sesión ni usar perfiles del navegador.</p>
+          </article>
+          <article>
+            <h3>Un texto, adaptado a cada red</h3>
+            <p>Escribe el contenido común y cambia el texto, el título o los archivos solo donde haga falta. La vista previa imita el feed y el perfil de cada red.</p>
+          </article>
+          <article>
+            <h3>SEO de cada red, del 0 al 100</h3>
+            <p>Un indicador por red te dice si la palabra clave, el título, los hashtags y la longitud están bien, con las bases de cada plataforma.</p>
+          </article>
+          <article>
+            <h3>Calendario y listas automáticas</h3>
+            <p>Planifica la semana, arrastra para reprogramar y deja listas de publicaciones que se reciclan solas en tus huecos fijos.</p>
+          </article>
+          <article>
+            <h3>Resultados y objetivos</h3>
+            <p>Visualizaciones, interacción y seguidores por red y por pilar de contenido. Marca un objetivo con fecha y la app te dice si llegas.</p>
+          </article>
+          <article>
+            <h3>Competencia y menciones</h3>
+            <p>Sigue cuentas de la competencia y lo que se dice de tu marca en noticias, YouTube, Bluesky, X y Mastodon, sin APIs de pago.</p>
+          </article>
+          <article>
+            <h3>Tu IA, con tu plan</h3>
+            <p>Ideas, textos, títulos, respuestas e imágenes con Claude, ChatGPT, Gemini o un modelo en tu PC. Usa tu suscripción: la app no cobra nada aparte.</p>
+          </article>
+          <article>
+            <h3>Para agencias y clientes</h3>
+            <p>Propuestas en PDF, aprobación del cliente antes de publicar, notas internas del equipo y una vista de todos los proyectos a la vez.</p>
+          </article>
+          <article>
+            <h3>Publicación guiada o automática</h3>
+            <p>YouTube y LinkedIn pueden publicarse solos con su API gratuita. En el resto, la app abre la red con la cuenta del proyecto y te lo deja todo preparado.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust" aria-labelledby="privacidad-titulo">
+      <div class="wrap trust-in">
+        <h2 id="privacidad-titulo">Tus datos se quedan en tu ordenador</h2>
+        <ul>
+          <li><strong>Sin registro ni suscripción.</strong> Abres la app y empiezas. No hay servidor nuestro en medio.</li>
+          <li><strong>Tus contraseñas no pasan por la app.</strong> Inicias sesión en la web oficial de cada red, dentro de su propia ventana.</li>
+          <li><strong>Claves cifradas.</strong> Si conectas una API, la clave se guarda cifrada con Windows y solo se envía a esa red.</li>
+          <li><strong>Copias de seguridad y papelera.</strong> Recupera lo que borres durante 30 días y guarda copias cuando quieras.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="download" id="descargar" aria-labelledby="descargar-titulo">
+      <div class="wrap download-in">
+        <div>
+          <h2 id="descargar-titulo">Descárgala gratis</h2>
+          <p>Para Windows 10 y 11 de 64 bits. Se instala en un minuto y se actualiza sola: cuando hay una versión nueva la descarga mientras trabajas y te avisa para reiniciar.</p>
+          <a class="btn btn-big" data-download href="https://github.com/jarasw/MaSSiveUpload/releases/latest/download/MaSSive-Upload-Setup.exe">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Descargar para Windows
+          </a>
+          <p class="cta-note"><span data-version>Última versión</span><span data-size></span><span data-date></span> <a href="https://github.com/jarasw/MaSSiveUpload/releases">Ver todas las versiones</a></p>
+        </div>
+        <div class="smartscreen">
+          <h3>Si Windows muestra un aviso azul</h3>
+          <p>La app aún no tiene firma digital de pago, así que Windows puede decir que «protegió su PC» la primera vez.</p>
+          <ol>
+            <li>Pulsa <b>Más información</b>.</li>
+            <li>Pulsa <b>Ejecutar de todas formas</b>.</li>
+          </ol>
+          <p>Solo pasa al instalar. El código es público y cada versión se compila en GitHub a partir de él.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="preguntas" aria-labelledby="preguntas-titulo">
+      <div class="wrap faq-in">
+        <h2 id="preguntas-titulo">Preguntas frecuentes</h2>
+        <details>
+          <summary>¿De verdad es gratis?</summary>
+          <p>Sí. No hay planes, límites ni anuncios. Lo único que puede costar algo es la IA, y solo si eliges una de pago: la app usa la suscripción que ya tengas (por ejemplo, tu plan de Claude) o un modelo gratuito en tu PC.</p>
+        </details>
+        <details>
+          <summary>¿Cómo se actualiza?</summary>
+          <p>Sola. Al abrirla busca versiones nuevas, las descarga en segundo plano y te avisa para reiniciar. Si no reinicias, se instala al cerrarla. Antes de actualizar guarda una copia de seguridad de tus datos. Puedes desactivarlo en Ajustes.</p>
+        </details>
+        <details>
+          <summary>¿Publica sola en todas las redes?</summary>
+          <p>YouTube y LinkedIn pueden publicarse solos a su hora si conectas su API gratuita. Instagram, TikTok y las demás no ofrecen una API gratuita para esto, así que la app abre la red con la cuenta del proyecto y te deja el texto y los archivos preparados para publicar con un par de clics.</p>
+        </details>
+        <details>
+          <summary>¿Puedo llevar varias cuentas de la misma red?</summary>
+          <p>Sí, una por proyecto. Cada proyecto tiene sus sesiones aparte, así que puedes tener la cuenta de Instagram de tres clientes distintos y pasar de una a otra cambiando de proyecto.</p>
+        </details>
+        <details>
+          <summary>¿Dónde se guardan mis datos?</summary>
+          <p>En tu ordenador, en la carpeta de datos de la app. No se suben a ningún servidor. Desde Ajustes puedes hacer y recuperar copias de seguridad.</p>
+        </details>
+        <details>
+          <summary>¿Hay versión para Mac o el móvil?</summary>
+          <p>Por ahora solo para Windows.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p>MaSSive Upload. Hecho para quien gestiona redes sociales.</p>
+      <p>Los logotipos de cada red pertenecen a sus dueños y solo identifican cada servicio. Las capturas usan una marca ficticia.</p>
+      <p><a href="https://github.com/jarasw/MaSSiveUpload">Código en GitHub</a> <a href="https://github.com/jarasw/MaSSiveUpload/issues/new/choose">Avisar de un problema</a></p>
+    </div>
+  </footer>
+</body>
+</html>
